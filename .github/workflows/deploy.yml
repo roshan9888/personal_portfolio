@@ -25,10 +25,7 @@ jobs:
       - name: Setup Node.js 🔧
         uses: actions/setup-node@v3.8.1
         with:
-          node-version: 18.x
-
-      - name: Update npm 🚀
-        run: npm install -g npm@latest
+          node-version: 20.x
 
       - name: Install and Build 🔧 # Build the Project
         run: |
