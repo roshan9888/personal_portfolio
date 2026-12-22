@@ -5,6 +5,17 @@
 import emoji from "react-easy-emoji";
 import splashAnimation from "./assets/lottie/splashAnimation"; // Rename to your file name for custom animation
 
+// Simple letter badge used as a logo (no external image files needed)
+const badge = (text, bg) =>
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" rx="40" fill="' +
+      bg +
+      '"/><text x="100" y="128" font-family="Arial, sans-serif" font-size="84" font-weight="bold" text-anchor="middle" fill="#ffffff">' +
+      text +
+      "</text></svg>"
+  );
+
 // Splash Screen
 
 const splashScreen = {
@@ -20,28 +31,21 @@ const illustration = {
 };
 
 const greeting = {
-  username: "Saad Pasta",
-  title: "Hi all, I'm Saad",
+  username: "Roshan Kumar",
+  title: "Hi, I'm Roshan",
   subTitle: emoji(
-    "A passionate Full Stack Software Developer 🚀 having an experience of building Web and Mobile applications with JavaScript / Reactjs / Nodejs / React Native and some other cool libraries and frameworks."
+    "AI & Full-Stack Engineer 🚀 building RAG pipelines, multi-modal AI search agents and scalable web applications with Python, FastAPI, LangChain, Node.js and React. B.Tech in CSE from IIIT Kalyani, currently working as SDE-1 at Meril Life Sciences (NuvoAi)."
   ),
-  resumeLink:
-    "https://drive.google.com/file/d/1ofFdKF_mqscH8WvXkSObnVvC9kK7Ldlu/view?usp=sharing", // Set to empty to hide the button
+  resumeLink: "https://github.com/roshan9888", // Set to empty to hide the button (the resume file itself is src/containers/greeting/resume.pdf)
   displayGreeting: true // Set false to hide this section, defaults to true
 };
 
 // Social Media Links
 
 const socialMediaLinks = {
-  github: "https://github.com/saadpasta",
-  linkedin: "https://www.linkedin.com/in/saadpasta/",
-  gmail: "saadpasta70@gmail.com",
-  gitlab: "https://gitlab.com/saadpasta",
-  facebook: "https://www.facebook.com/saad.pasta7",
-  medium: "https://medium.com/@saadpasta",
-  stackoverflow: "https://stackoverflow.com/users/10422806/saad-pasta",
-  // Instagram, Twitter and Kaggle are also supported in the links!
-  // To customize icons and social links, tweak src/components/SocialMedia
+  github: "https://github.com/roshan9888",
+  linkedin: "https://www.linkedin.com/in/roshan-kumar-6517a8228/",
+  gmail: "roshan816000@gmail.com",
   display: true // Set true to display this section, defaults to false
 };
 
@@ -49,14 +53,19 @@ const socialMediaLinks = {
 
 const skillsSection = {
   title: "What I do",
-  subTitle: "CRAZY FULL STACK DEVELOPER WHO WANTS TO EXPLORE EVERY TECH STACK",
+  subTitle: "AI ENGINEER WHO BUILDS END-TO-END, FROM RAG PIPELINES TO FULL-STACK APPS",
   skills: [
     emoji(
-      "⚡ Develop highly interactive Front end / User Interfaces for your web and mobile applications"
+      "⚡ Build end-to-end RAG pipelines with vector search (Milvus, FAISS), reranking and streaming LLM responses using Ollama and LangChain"
     ),
-    emoji("⚡ Progressive Web Applications ( PWA ) in normal and SPA Stacks"),
     emoji(
-      "⚡ Integration of third party services such as Firebase/ AWS / Digital Ocean"
+      "⚡ Develop multi-modal AI agents for web, academic (PubMed, Google Scholar), YouTube and Reddit search"
+    ),
+    emoji(
+      "⚡ Design scalable backends and REST APIs with FastAPI, Node.js, Express and Elasticsearch, secured with JWT authentication"
+    ),
+    emoji(
+      "⚡ Create responsive full-stack web apps with the MERN stack and deploy them using Docker"
     )
   ],
 
@@ -65,16 +74,8 @@ https://fontawesome.com/icons?d=gallery */
 
   softwareSkills: [
     {
-      skillName: "html-5",
-      fontAwesomeClassname: "fab fa-html5"
-    },
-    {
-      skillName: "css3",
-      fontAwesomeClassname: "fab fa-css3-alt"
-    },
-    {
-      skillName: "sass",
-      fontAwesomeClassname: "fab fa-sass"
+      skillName: "python",
+      fontAwesomeClassname: "fab fa-python"
     },
     {
       skillName: "JavaScript",
@@ -89,8 +90,24 @@ https://fontawesome.com/icons?d=gallery */
       fontAwesomeClassname: "fab fa-node"
     },
     {
-      skillName: "swift",
-      fontAwesomeClassname: "fab fa-swift"
+      skillName: "html-5",
+      fontAwesomeClassname: "fab fa-html5"
+    },
+    {
+      skillName: "css3",
+      fontAwesomeClassname: "fab fa-css3-alt"
+    },
+    {
+      skillName: "docker",
+      fontAwesomeClassname: "fab fa-docker"
+    },
+    {
+      skillName: "git",
+      fontAwesomeClassname: "fab fa-git-alt"
+    },
+    {
+      skillName: "github",
+      fontAwesomeClassname: "fab fa-github"
     },
     {
       skillName: "npm",
@@ -99,22 +116,6 @@ https://fontawesome.com/icons?d=gallery */
     {
       skillName: "sql-database",
       fontAwesomeClassname: "fas fa-database"
-    },
-    {
-      skillName: "aws",
-      fontAwesomeClassname: "fab fa-aws"
-    },
-    {
-      skillName: "firebase",
-      fontAwesomeClassname: "fas fa-fire"
-    },
-    {
-      skillName: "python",
-      fontAwesomeClassname: "fab fa-python"
-    },
-    {
-      skillName: "docker",
-      fontAwesomeClassname: "fab fa-docker"
     }
   ],
   display: true // Set false to hide this section, defaults to true
@@ -126,23 +127,15 @@ const educationInfo = {
   display: true, // Set false to hide this section, defaults to true
   schools: [
     {
-      schoolName: "Harvard University",
-      logo: require("./assets/images/harvardLogo.png"),
-      subHeader: "Master of Science in Computer Science",
-      duration: "September 2017 - April 2019",
-      desc: "Participated in the research of XXX and published 3 papers.",
+      schoolName: "Indian Institute of Information Technology, Kalyani",
+      logo: badge("IIIT", "#0b5ed7"),
+      subHeader: "Bachelor of Technology in Computer Science and Engineering",
+      duration: "2021 - 2025",
+      desc: "CGPA: 7.9. Kalyani, West Bengal.",
       descBullets: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+        "Core subjects: Operating Systems, OOP, DBMS, Data Structures & Algorithms",
+        "Contributed to the TNP IIIT Kalyani placement portal, improving functionality and user experience"
       ]
-    },
-    {
-      schoolName: "Stanford University",
-      logo: require("./assets/images/stanfordLogo.png"),
-      subHeader: "Bachelor of Science in Computer Science",
-      duration: "September 2013 - April 2017",
-      desc: "Ranked top 10% in the program. Took courses about Software Engineering, Web Security, Operating Systems, ...",
-      descBullets: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit"]
     }
   ]
 };
@@ -150,7 +143,7 @@ const educationInfo = {
 // Your top 3 proficient stacks/tech experience
 
 const techStack = {
-  viewSkillBars: true, //Set it to true to show Proficiency Section
+  viewSkillBars: false, //Set it to true to show Proficiency Section
   experience: [
     {
       Stack: "Frontend/Design", //Insert stack or technology you have experience in
@@ -174,29 +167,31 @@ const workExperiences = {
   display: true, //Set it to true to show workExperiences Section
   experience: [
     {
-      role: "Software Engineer",
-      company: "Facebook",
-      companylogo: require("./assets/images/facebookLogo.png"),
-      date: "June 2018 – Present",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      role: "SDE - 1 (AI Chat & RAG Pipeline Engineering)",
+      company: "Meril Life Sciences Pvt. Ltd. (NuvoAi)",
+      companylogo: badge("M", "#c62828"),
+      date: "June 2025 - Present",
+      desc: "On-site. Building NuvoAi's AI chat and retrieval-augmented generation platform.",
       descBullets: [
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+        "Developed an end-to-end RAG pipeline using Milvus for cosine-similarity vector search with configurable reranking (0.3 threshold) for high-precision semantic retrieval",
+        "Built multi-modal AI search agents for web search, academic search (PubMed, Google Scholar), WolframAlpha, YouTube/Reddit content extraction and multi-engine image search",
+        "Implemented a document pipeline for PDF, DOCX and TXT uploads using RecursiveCharacterTextSplitter (500-token chunks, 100-token overlap) with embeddings stored in MinIO",
+        "Integrated multiple Ollama LLMs with SSE-based streaming and dynamic model selection for chat, RAG and embedding workflows",
+        "Designed secure authentication with JWT, bcrypt hashing and sensitive-query keyword filtering for safe LLM operations"
       ]
     },
     {
-      role: "Front-End Developer",
-      company: "Quora",
-      companylogo: require("./assets/images/quoraLogo.png"),
-      date: "May 2017 – May 2018",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    },
-    {
-      role: "Software Engineer Intern",
-      company: "Airbnb",
-      companylogo: require("./assets/images/airbnbLogo.png"),
-      date: "Jan 2015 – Sep 2015",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      role: "Full Stack Developer Intern",
+      company: "NuvoAi (Merai)",
+      companylogo: badge("N", "#6a1b9a"),
+      date: "Jan 2025 - June 2025",
+      desc: "On-site. Real-time search system and gene dataset platform (Nuomics project).",
+      descBullets: [
+        "Developed a scalable search backend with Node.js and Elasticsearch for diseases, genes and datasets with multi-index querying",
+        "Built RESTful APIs with advanced filtering, sorting and highlighting; optimized Elasticsearch queries for large-scale biomedical datasets",
+        "Implemented debounced and paginated search APIs with query DSL and aggregations for low-latency, intelligent retrieval",
+        "Built gene/dataset information routes and integrated Express.js with the frontend through Elasticsearch to API to UI pipelines"
+      ]
     }
   ]
 };
@@ -212,29 +207,34 @@ const openSource = {
 // Some big projects you have worked on
 
 const bigProjects = {
-  title: "Big Projects",
-  subtitle: "SOME STARTUPS AND COMPANIES THAT I HELPED TO CREATE THEIR TECH",
+  title: "Projects",
+  subtitle: "AI AND FULL-STACK PROJECTS THAT I HAVE BUILT",
   projects: [
     {
-      image: require("./assets/images/saayaHealthLogo.webp"),
-      projectName: "Saayahealth",
-      projectDesc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+      image: badge("AI", "#00897b"),
+      projectName: "AI YouTube RAG Assistant",
+      projectDesc:
+        "AI-powered YouTube assistant for Q&A, fact-checking and timestamped summaries. Hybrid RAG combines video context with external web knowledge using Ollama + Llama-3, FAISS, HuggingFace embeddings, conversation memory and semantic question classification. Built with FastAPI, LangChain, Docker and Docker Compose.",
       footerLink: [
         {
-          name: "Visit Website",
-          url: "http://saayahealth.com/"
+          name: "View on GitHub",
+          url: "https://github.com/roshan9888/Youtube-AI-RAG-System"
         }
-        //  you can add extra buttons here.
       ]
     },
     {
-      image: require("./assets/images/nextuLogo.webp"),
-      projectName: "Nextu",
-      projectDesc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
+      image: badge("CW", "#ef6c00"),
+      projectName: "CodingWeb - Ed-Tech Platform (MERN)",
+      projectDesc:
+        "MERN stack platform for creating, consuming and rating educational content with user authentication, course management, payment integration and Cloudinary media management. Responsive UI, REST APIs, Redux state management and JWT auth. Deployed on Vercel, Render and MongoDB Atlas.",
       footerLink: [
         {
-          name: "Visit Website",
-          url: "http://nextu.se/"
+          name: "View on GitHub",
+          url: "https://github.com/roshan9888/CodingWeb"
+        },
+        {
+          name: "Live Demo",
+          url: "https://coding-project-new-rk.vercel.app/"
         }
       ]
     }
@@ -248,54 +248,77 @@ const bigProjects = {
 const achievementSection = {
   title: emoji("Achievements And Certifications 🏆 "),
   subtitle:
-    "Achievements, Certifications, Award Letters and Some Cool Stuff that I have done !",
+    "Competitive programming results, contributions and certifications.",
 
   achievementsCards: [
     {
-      title: "Google Code-In Finalist",
+      title: "Flipkart GRID 6.0",
       subtitle:
-        "First Pakistani to be selected as Google Code-in Finalist from 4000 students from 77 different countries.",
-      image: require("./assets/images/codeInLogo.webp"),
-      imageAlt: "Google Code-In Logo",
+        "Qualified for Level 2, placing among the top 1000 out of 484,306 participants.",
+      image: badge("F", "#2874f0"),
+      imageAlt: "Flipkart GRID 6.0",
+      footerLink: []
+    },
+    {
+      title: "900+ Problems Solved",
+      subtitle:
+        "Solved over 900 problems on LeetCode (Acoder0001) and GeeksforGeeks.",
+      image: badge("DSA", "#f9a825"),
+      imageAlt: "DSA Problem Solving",
       footerLink: [
         {
-          name: "Certification",
-          url: "https://drive.google.com/file/d/0B7kazrtMwm5dYkVvNjdNWjNybWJrbndFSHpNY2NFV1p4YmU0/view?usp=sharing"
-        },
-        {
-          name: "Award Letter",
-          url: "https://drive.google.com/file/d/0B7kazrtMwm5dekxBTW5hQkg2WXUyR3QzQmR0VERiLXlGRVdF/view?usp=sharing"
-        },
-        {
-          name: "Google Code-in Blog",
-          url: "https://opensource.googleblog.com/2019/01/google-code-in-2018-winners.html"
+          name: "LeetCode Profile",
+          url: "https://leetcode.com/Acoder0001/"
         }
       ]
     },
     {
-      title: "Google Assistant Action",
+      title: "CodeRush Challenge - Rank 5",
       subtitle:
-        "Developed a Google Assistant Action JavaScript Guru that is available on 2 Billion devices world wide.",
-      image: require("./assets/images/googleAssistantLogo.webp"),
-      imageAlt: "Google Assistant Action Logo",
+        "Ranked 5th (Junior Topper) in the intra-college CodeRush Challenge at IIIT Kalyani, organised by AlgoUniversity.",
+      image: badge("5th", "#2e7d32"),
+      imageAlt: "CodeRush Challenge",
+      footerLink: []
+    },
+    {
+      title: "TNP IIIT Kalyani Placement Portal",
+      subtitle:
+        "Contributed to the college placement portal, enhancing functionality and user experience.",
+      image: badge("TNP", "#37474f"),
+      imageAlt: "TNP Placement Portal",
       footerLink: [
         {
-          name: "View Google Assistant Action",
-          url: "https://assistant.google.com/services/a/uid/000000100ee688ee?hl=en"
+          name: "Portal Repository",
+          url: "https://github.com/TnP-IIIT-Kalyani/Placement-Portal"
         }
       ]
     },
-
     {
-      title: "PWA Web App Developer",
-      subtitle: "Completed Certifcation from SMIT for PWA Web App Development",
-      image: require("./assets/images/pwaLogo.webp"),
-      imageAlt: "PWA Logo",
+      title: "NuvoAi Internship Certificate",
+      subtitle: "Full Stack Developer Intern, Jan 2025 - June 2025.",
+      image: badge("N", "#6a1b9a"),
+      imageAlt: "NuvoAi Internship",
       footerLink: [
-        {name: "Certification", url: ""},
         {
-          name: "Final Project",
-          url: "https://pakistan-olx-1.firebaseapp.com/"
+          name: "Certificate",
+          url: "https://drive.google.com/file/d/176W6njpwSHGXA9xCIFfDDEImVVEGh3uJ/view?usp=sharing"
+        }
+      ]
+    },
+    {
+      title: "HackerRank SQL and Node.js Certificates",
+      subtitle:
+        "Completed the HackerRank Basic SQL Test and Node.js Essential Training.",
+      image: badge("SQL", "#1b5e20"),
+      imageAlt: "HackerRank and Node.js certificates",
+      footerLink: [
+        {
+          name: "SQL Certificate",
+          url: "https://drive.google.com/file/d/16exMDs_BF7V5EAocHm-ZeXfqjZSZwcAF/view?usp=sharing"
+        },
+        {
+          name: "Node.js Certificate",
+          url: "https://drive.google.com/file/d/1PKCIzetP1-z5YtQkmaEwyL1PXfTfmiXy/view?usp=sharing"
         }
       ]
     }
@@ -307,56 +330,28 @@ const achievementSection = {
 
 const blogSection = {
   title: "Blogs",
-  subtitle:
-    "With Love for Developing cool stuff, I love to write and teach others what I have learnt.",
-  displayMediumBlogs: "true", // Set true to display fetched medium blogs instead of hardcoded ones
-  blogs: [
-    {
-      url: "https://blog.usejournal.com/create-a-google-assistant-action-and-win-a-google-t-shirt-and-cloud-credits-4a8d86d76eae",
-      title: "Win a Google Assistant Tshirt and $200 in Google Cloud Credits",
-      description:
-        "Do you want to win $200 and Google Assistant Tshirt by creating a Google Assistant Action in less then 30 min?"
-    },
-    {
-      url: "https://medium.com/@saadpasta/why-react-is-the-best-5a97563f423e",
-      title: "Why REACT is The Best?",
-      description:
-        "React is a JavaScript library for building User Interface. It is maintained by Facebook and a community of individual developers and companies."
-    }
-  ],
-  display: true // Set false to hide this section, defaults to true
+  subtitle: "",
+  displayMediumBlogs: "false", // Set true to display fetched medium blogs instead of hardcoded ones
+  blogs: [],
+  display: false // Set false to hide this section, defaults to true
 };
 
 // Talks Sections
 
 const talkSection = {
   title: "TALKS",
-  subtitle: emoji(
-    "I LOVE TO SHARE MY LIMITED KNOWLEDGE AND GET A SPEAKER BADGE 😅"
-  ),
-
-  talks: [
-    {
-      title: "Build Actions For Google Assistant",
-      subtitle: "Codelab at GDG DevFest Karachi 2019",
-      slides_url: "https://bit.ly/saadpasta-slides",
-      event_url: "https://www.facebook.com/events/2339906106275053/"
-    }
-  ],
-  display: true // Set false to hide this section, defaults to true
+  subtitle: "",
+  talks: [],
+  display: false // Set false to hide this section, defaults to true
 };
 
 // Podcast Section
 
 const podcastSection = {
   title: emoji("Podcast 🎙️"),
-  subtitle: "I LOVE TO TALK ABOUT MYSELF AND TECHNOLOGY",
-
-  // Please Provide with Your Podcast embeded Link
-  podcast: [
-    "https://anchor.fm/codevcast/embed/episodes/DevStory---Saad-Pasta-from-Karachi--Pakistan-e9givv/a-a15itvo"
-  ],
-  display: true // Set false to hide this section, defaults to true
+  subtitle: "",
+  podcast: [],
+  display: false // Set false to hide this section, defaults to true
 };
 
 // Resume Section
@@ -371,19 +366,19 @@ const resumeSection = {
 const contactInfo = {
   title: emoji("Contact Me ☎️"),
   subtitle:
-    "Discuss a project or just want to say hi? My Inbox is open for all.",
-  number: "+92-0000000000",
-  email_address: "saadpasta70@gmail.com"
+    "Have a project in mind, an AI role to discuss or just want to say hi? My inbox is open.",
+  number: "+91-620-386-0591",
+  email_address: "roshan816000@gmail.com"
 };
 
 // Twitter Section
 
 const twitterDetails = {
   userName: "twitter", //Replace "twitter" with your twitter username without @
-  display: true // Set true to display this section, defaults to false
+  display: false // Set true to display this section, defaults to false
 };
 
-const isHireable = false; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
+const isHireable = true; // Set false if you are not looking for a job. Also isHireable will be display as Open for opportunities: Yes/No in the GitHub footer
 
 export {
   illustration,
